@@ -20,21 +20,25 @@ filters:
 
 ::: {.column width="55%"}
 
-<div class="hsma-countdown"></div>
+<div style="margin-top: -1em; margin-bottom: -1em;">
+![](images/graph.jpg){height=350px}
+</div>
 
-![](images/?.jpg){height=250px}
+::: {style="font-size:50%;"}
+*Cartoon from <https://errantscience.com/>*
+:::
 
 ::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 1px 0px;"}
 
-**Module ? "?"**
+**Module 1 "An Invitation to Programming"**
 
-Session ?: ?
+Session 1F: Plotting in Python
 
 [Sammi Rosser - Presenter]{style="color: #7ac943;"}
 
 [*Slides created by Amy Heather, including content adapted from<br>HSMA-6 slides by ?*]{style="color: #497828;"}
 
-[**?**]{style="color: #ffe600;"}
+[**And so the plot thickens**]{style="color: #ffe600;"}
 
 :::
 
@@ -50,7 +54,9 @@ Session ?: ?
 
 ![](template/hsma_logo.png){width=200px}
 
-<br><br><br>
+<br>
+
+<div class="hsma-countdown"></div>
 
 <iframe
   data-src="https://www.youtube.com/embed/AExH1e6SvZA?autoplay=1&mute=1&controls=0&loop=1&playlist=AExH1e6SvZA&enablejsapi=1"
