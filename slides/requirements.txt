@@ -1,2 +1,4 @@
-pandas
-jupyter
+pandas==3.1.2
+jupyter==1.1.1
+plotly==7.2.0
+matplotlib==3.11.2
