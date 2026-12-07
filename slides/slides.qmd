@@ -72,6 +72,256 @@ Session 1F: Plotting in Python
 
 
 
+
+# Data visualisation
+
+
+
+
+
+## Data visualisation
+
+Charts help us spot patterns and share findings quickly.
+
+A good chart makes one point clearly. A bad chart hides it.
+
+In this section we'll cover a few principles to follow before we start plotting.
+
+![](gif/look_at_this_graph.gif)
+
+
+
+
+## Pick the chart for the question
+
+::::: {style="font-size:85%;"}
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+![](images/plot_line.png){height=200}
+
+**Line:** a trend over time
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_bar.png){height=200}
+
+**Bar:** comparing categories
+:::
+
+::::
+
+<div style="margin-top: -1em;">
+
+:::: {.columns}
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_scatter.png){height=200}
+
+**Scatter:** relationship between two numbers
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_histogram.png){height=200}
+
+**Histogram:** distribution of values for one group
+
+:::
+
+::::
+
+</div>
+
+:::::
+
+
+
+
+## Pick the chart for the question
+
+
+::::: {style="font-size:85%;"}
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+![](images/plot_box.png){height=200}
+
+**Boxplot:** compare the spread of values between groups
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_map.png){height=200}
+
+**Chloropleth map:** colour areas by their value
+
+:::
+
+::::
+
+<div style="margin-top: -1em;">
+
+:::: {.columns}
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_spc.png){height=200}
+
+**SPC chart:** measure changing over time, with expected range
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_grouped_bar.png){height=200}
+
+**Grouped bar:** compare categories across groups
+
+:::
+
+::::
+
+</div>
+
+:::::
+
+
+
+
+## Think about the message you are trying to convey
+
+:::: {.columns}
+
+::: {.column}
+
+![](images/ons_chart_1.png){height=550}
+
+:::
+
+::: {.column}
+
+<br><br>
+
+This is an example from the Office for National Statistics [Data visualisation guidance](https://service-manual.ons.gov.uk/data-visualisation/guidance/principles).
+
+<br>
+
+They want to show that **population growth was highest in the East of England**.
+
+<br>
+
+Do you think the message is clear?
+
+:::
+
+::::
+
+
+
+
+## Think about the message you are trying to convey
+
+:::: {.columns}
+
+::: {.column}
+
+![](images/ons_chart_1.png){height=550}
+
+:::
+
+::: {.column}
+
+<br><br><br>
+
+How about now?
+
+<br>
+
+Plotting the percentage change and ordering bars from highest to lowest makes it easy for users to quickly see how fast each region has grown compared to one another.
+
+:::
+
+::::
+
+
+
+
+## Incorporate uncertainty
+
+:::: {.columns}
+
+::: {.column width="75%"}
+
+<br><br>
+
+Most numbers we plot are estimates, not exact values. For example, they might come from a sample, or be based on small counts.
+
+If we only plot a single value, it can look more certain than it really is.
+
+<br>
+
+Show the uncertainty where you can:
+
+- **Error bars** show a range around each value, such as a 95% confidence interval.
+
+- **Shaded bands** do the same for a line.
+
+Add a note in the title or caption explaining e.g. "Error bars show 95% confidence intervals".
+
+:::
+
+::: {.column width="25%"}
+
+![](gif/you_sure.gif)
+
+![](gif/think_so.gif)
+
+<br>
+
+:::
+
+::::
+
+
+
+
+
+
+## Make it readable for everyone
+
+label axises with units
+
+define abbreviations if not in chart then define in caption of chart
+
+use high contrast colours. put chart into website like
+https://www.color-blindness.com/coblis-color-blindness-simulator/
+
+use linestyle and labels and things so not all just on colour.
+
+
+
+
+## colour telling a story
+
+think about meaning behind colours...
+
+red green etc...
+
+branding... nhs branding... trust identity... etc.
+
+
+
+
 # Matplotlib
 
 
@@ -560,19 +810,3 @@ TODO
 
 TODO
 (More similar to ggplot2, if they've come from R)
-
-
-
-
-# Good data visualisation principles
-
-
-
-
-
-## Good data visualisation principles
-
-TODO
-
-
-
