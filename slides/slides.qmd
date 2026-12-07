@@ -485,6 +485,60 @@ If labels are cut off or overlapping, call `fig.tight_layout()` before saving.
 
 
 
+# Exercise 1
+
+
+
+
+## Exercise 1
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+Complete the three tasks in `matplotlib_exercise.ipynb`. These include:
+
+1. Creating a scatterplot.
+2. Creating a histogram with 50 bins.
+3. Creating a line graph with multiple lines.
+
+They use two datasets:
+
+* `titanic_dataset.csv`
+* `meds_used_per_day.csv` (total medications used per day by a palliative nursing team, over 28 days, for 3 simulation runs)
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="40%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+40 minutes
+:::
+:::
+
+::: {.callout-tip}
+
+For task 2, you'll need to look in the matplotlib documentation on how to generate a histogram: <https://matplotlib.org/stable/gallery/statistics/hist.html>.
+
+:::
+
+::: {.callout-note title="Extension"}
+
+If you manage to finish all the tasks, generate some further plots of your choosing from the Titanic data.
+
+:::
+
+:::
+
+::::
+
+
+
+
 # Plotly
 
 
@@ -522,39 +576,3 @@ TODO
 
 
 
-
-# Exercise
-
-
-
-
-## Exercise
-
-:::: {.columns}
-
-::: {.column width="55%"}
-
-Task
-
-:::
-
-::: {.column width="5%"}
-:::
-
-::: {.column width="40%"}
-
-::: {style="display: flex; justify-content: flex-end;"}
-::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
-?? minutes
-:::
-:::
-
-::: {.callout-note title="Extension"}
-
-Extension
-
-:::
-
-:::
-
-::::
