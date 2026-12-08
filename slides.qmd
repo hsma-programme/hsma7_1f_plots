@@ -1,0 +1,1259 @@
+---
+title: "![](template/hsma_logo_tall_tagline_trimmed.png){width=500px}"
+format:
+  revealjs:
+    css: styles.css
+metadata-files:
+  - template/slides.yml
+filters:
+  - bergam0t/value-box
+---
+
+##
+
+<audio
+  controls
+  data-autoplay
+  preload="auto"
+  src="https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3">
+</audio>
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+<div style="margin-top: -1em; margin-bottom: -1em;">
+![](images/graph.jpg){height=350px}
+</div>
+
+::: {style="font-size:50%;"}
+*Cartoon from <https://errantscience.com/>*
+:::
+
+::: {style="font-size: 21px; background-color: #31211d; border-radius: 16px; padding: 1px 0px;"}
+
+**Module 1 "An Invitation to Programming"**
+
+Session 1F: Plotting in Python
+
+[Sammi Rosser - Presenter]{style="color: #7ac943;"}
+
+[*Slides created by Amy Heather, including content adapted from<br>HSMA-6 slides by ?*]{style="color: #497828;"}
+
+[**And so the plot thickens**]{style="color: #ffe600;"}
+
+:::
+
+:::
+
+::: {.column width="10%"}
+
+:::
+
+::: {.column width="35%"}
+
+![](template/nihr_logo_trimmed.png){width=300px}
+
+![](template/hsma_logo.png){width=200px}
+
+<br>
+
+<div class="hsma-countdown"></div>
+
+<iframe
+  data-src="https://www.youtube.com/embed/AExH1e6SvZA?autoplay=1&mute=1&controls=0&loop=1&playlist=AExH1e6SvZA&enablejsapi=1"
+  data-autoplay
+  style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;"
+  allow="autoplay; encrypted-media; fullscreen"
+  allowfullscreen>
+</iframe>
+
+:::
+
+::::
+
+
+
+
+# Data visualisation
+
+
+
+
+
+## Data visualisation
+
+Charts help us spot patterns and share findings quickly.
+
+A good chart makes one point clearly. A bad chart hides it.
+
+In this section we'll cover a few principles to follow before we start plotting.
+
+![](gif/look_at_this_graph.gif)
+
+
+
+
+## Pick the chart for the question
+
+::::: {style="font-size:85%;"}
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+![](images/plot_line.png){height=200}
+
+**Line:** a trend over time
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_bar.png){height=200}
+
+**Bar:** comparing categories
+:::
+
+::::
+
+<div style="margin-top: -1em;">
+
+:::: {.columns}
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_scatter.png){height=200}
+
+**Scatter:** relationship between two numbers
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_histogram.png){height=200}
+
+**Histogram:** distribution of values for one group
+
+:::
+
+::::
+
+</div>
+
+:::::
+
+
+
+
+## Pick the chart for the question
+
+
+::::: {style="font-size:85%;"}
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+![](images/plot_box.png){height=200}
+
+**Boxplot:** compare the spread of values between groups
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_map.png){height=200}
+
+**Chloropleth map:** colour areas by their value
+
+:::
+
+::::
+
+<div style="margin-top: -1em;">
+
+:::: {.columns}
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_spc.png){height=200}
+
+**SPC chart:** measure changing over time, with expected range
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_grouped_bar.png){height=200}
+
+**Grouped bar:** compare categories across groups
+
+:::
+
+::::
+
+</div>
+
+:::::
+
+
+
+
+## Think about the message you are trying to convey
+
+:::: {.columns}
+
+::: {.column}
+
+![](images/ons_chart_1.png){height=550}
+
+:::
+
+::: {.column}
+
+<br><br>
+
+This is an example from the Office for National Statistics [Data visualisation guidance](https://service-manual.ons.gov.uk/data-visualisation/guidance/principles).
+
+<br>
+
+They want to show that **population growth was highest in the East of England**.
+
+<br>
+
+Do you think the message is clear?
+
+:::
+
+::::
+
+
+
+
+## Think about the message you are trying to convey
+
+:::: {.columns}
+
+::: {.column}
+
+![](images/ons_chart_2.png){height=550}
+
+:::
+
+::: {.column}
+
+<br><br><br>
+
+How about now?
+
+<br>
+
+Plotting the percentage change and ordering bars from highest to lowest makes it easy for users to quickly see how fast each region has grown compared to one another.
+
+:::
+
+::::
+
+
+
+
+## Incorporate uncertainty
+
+:::: {.columns}
+
+::: {.column width="75%"}
+
+<br><br>
+
+Most numbers we plot are estimates, not exact values. For example, they might come from a sample, or be based on small counts.
+
+If we only plot a single value, it can look more certain than it really is.
+
+<br>
+
+Show the uncertainty where you can:
+
+- **Error bars** show a range around each value, such as a 95% confidence interval.
+
+- **Shaded bands** do the same for a line.
+
+Add a note in the title or caption explaining e.g. "Error bars show 95% confidence intervals".
+
+:::
+
+::: {.column width="25%"}
+
+![](gif/you_sure.gif)
+
+![](gif/think_so.gif)
+
+<br>
+
+:::
+
+::::
+
+
+
+
+
+
+## Make it readable for everyone
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+<br><br>
+
+* Label X and Y axis with units.
+
+* Define abbreviations (in chart or figure caption).
+
+* Don't just depend on colour - use linestyle and labels.
+
+* Use high contrast colours - sites like <https://www.color-blindness.com/coblis-color-blindness-simulator/> are very handy!
+
+:::
+
+::: {.column width="35%"}
+
+![](images/colour_blindness_simulator.png)
+
+:::
+
+::::
+
+
+
+
+# Matplotlib
+
+
+
+
+## Matplotlib
+
+:::: {.columns}
+
+::: {.column width="20%"}
+
+![](images/matplotlib.png)
+
+:::
+
+::: {.column width="80%"}
+
+If we're building models or analysing data in Python, we'll often want to plot graphs. We could export the data and plot it elsewhere, but Python has very nice libraries for plotting.
+
+One of the most widely used is **MatPlotLib**, which is included in the Anaconda distribution of Python. MatPlotLib offers powerful features and professional-looking plots.
+
+:::
+
+::::
+
+::: {.callout-note .fragment}
+
+There are several ways to do the same thing in Matplotlib, so you'll often see different approaches on Stack Overflow and elsewhere. In our examples, we'll use the recommended approach.
+
+:::
+
+
+
+
+## Setting up matplotlib
+
+To import matplotlib:
+
+```{python}
+import matplotlib.pyplot as plt
+```
+
+<br>
+
+:::: {.columns .fragment}
+
+::: {.column width="50%"}
+
+Before creating a plot, we always set up a figure and axises object:
+
+```{.python}
+fig, ax = plt.subplots()
+```
+
+**Figure** (`fig`) is the container that holds the whole plot.
+
+**Axes** (`ax`) is the plotting area inside the figure, where your data is drawn and where you add labels, titles and legends.
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, ax = plt.subplots()
+```
+
+:::
+
+::::
+
+
+
+
+## Multiple plots
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+If you want several plots in the same figure, you ask for a grid of axes with `ncols` and `nrows` - for example:
+
+```{.python}
+fig, axs = plt.subplots(nrows=2, cols=3)
+```
+
+You plot on each one by its position e.g., `axs[0, 1]`.
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, axs = plt.subplots(nrows=2, ncols=3)
+```
+
+:::
+
+::::
+
+
+
+
+## Figure size
+
+You can also define the size of the figure in `plt.subplots` using `figsize` which accepts two numbers: `(width, height)` measured in inches. For example:
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+fig, ax = plt.subplots(figsize=(3, 4))
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+fig, ax = plt.subplots(figsize=(7, 2))
+```
+
+:::
+
+::::
+
+
+
+
+## Plot types
+
+There are many different plots you can create - these are just a few examples:
+
+<div style="margin-top: 0em;">
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plt_stat.png)
+
+:::
+
+::: {.column width="50%"}
+
+![](images/plt_pairwise.png)
+
+We are going to demonstrate a few examples: line plots, bar charts and scatter plots.
+
+:::
+
+::::
+
+</div>
+
+
+
+## Line plot
+
+First, we import matplotlib, create our dataset and set up our figure and axes objects.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="1-6"}
+{{< include code/matplotlib_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot
+
+To create a line plot we can use `ax.plot()`.
+
+We create labels with `set_xlabel()`, `set_ylabel()` and `set_title`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="7-13"}
+{{< include code/matplotlib_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot
+
+At the end of your plotting code, `plt.show()` displays the figure.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="14"}
+{{< include code/matplotlib_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_line.py >}}
+```
+
+:::
+
+::::
+
+## Line plot - line style
+
+We can easily change the style of the line by setting `color` and `linestyle` in `.plot()`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="8"}
+{{< include code/matplotlib_linestyle.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_linestyle.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot - multiple lines
+
+We can easily add more lines by calling the plot method of the axes object again.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="5,10"}
+{{< include code/matplotlib_multiline.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_multiline.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot - legend
+
+With multiple lines, we need a legend. We provide a `label` to each of the lines when plotting, then call `ax.legend()`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="9-10,15"}
+{{< include code/matplotlib_multiline.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_multiline.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Bar chart
+
+To create a bar chart we use `ax.bar()`, which works in the same way as `ax.plot()`. We set-up the figure and label the axes in the same way as before.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="8"}
+{{< include code/matplotlib_bar.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_bar.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Scatter plot
+
+...Likewise for scatter plots, just use `ax.scatter()`...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="8"}
+{{< include code/matplotlib_scatter.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_scatter.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Saving figures
+
+You can easily save your figure by adding the following after you've finished the plotting code:
+
+```{.python}
+fig.savefig("figure_1.png")
+```
+
+<br>
+
+::: {.fragment}
+
+You can set the resolution using `dpi`. A value of 300 is typical for publications. Lower values are fine for the web.
+
+```{.python}
+fig.savefig("figure_1.png", dpi=300)
+```
+
+:::
+
+<br>
+
+::: {.fragment}
+
+If labels are cut off or overlapping, call `fig.tight_layout()` before saving.
+
+:::
+
+
+
+
+# Exercise 1
+
+
+
+
+## Exercise 1
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+Complete the three tasks in `matplotlib_exercise.ipynb`. These include:
+
+1. Creating a scatterplot.
+2. Creating a histogram with 50 bins.
+3. Creating a line graph with multiple lines.
+
+They use two datasets:
+
+* `titanic_dataset.csv`
+* `meds_used_per_day.csv` (total medications used per day by a palliative nursing team, over 28 days, for 3 simulation runs)
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="40%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+40 minutes
+:::
+:::
+
+::: {.callout-tip}
+
+For task 2, you'll need to look in the matplotlib documentation on how to generate a histogram: <https://matplotlib.org/stable/gallery/statistics/hist.html>.
+
+:::
+
+::: {.callout-note title="Extension"}
+
+If you manage to finish all the tasks, generate some further plots of your choosing from the Titanic data.
+
+:::
+
+:::
+
+::::
+
+
+
+
+# Plotly
+
+
+
+## Plotly
+
+:::: {.columns}
+
+::: {.column width="40%"}
+
+![](images/matplotlib.png){height=200px}
+
+Matplotlib is great for **static** plots, like those in reports and papers.
+
+:::
+
+::: {.column .fragment width="60%"}
+
+![](images/plotly.png){height=200px}
+
+**Plotly** makes **interactive** plots. You can hover to see values, zoom, pan, and click legend items to hide or show lines. This makes it a good fit for apps and websites.
+
+:::
+
+::::
+
+::: {.callout-note .fragment}
+
+Both libraries can do both jobs. Matplotlib can be made interactive, and plotly can export static images. These are just the typical uses.
+
+:::
+
+
+
+
+## Plotly express
+
+We can install plotly using `pip install plotly`.
+
+Once installed, we can choose between using...
+
+:::: {.columns}
+
+::: {.column .fragment width="50%"}
+
+::: {.value-box title="Plotly express" align="center" width="90%" title-font-size="100%" font-size="95%" color="bg-green"}
+
+`import plotly.express as px`
+
+User-friendly, minimal code required to build charts, less customisation.
+
+:::
+
+:::
+
+::: {.column .fragment width="50%"}
+
+::: {.value-box title="Plotly graph objects" align="center" width="90%" title-font-size="95%" font-size="100%" color="bg-amber"}
+
+`import plotly.graph_objects as go`
+
+More complicated, but more control and customisation.
+
+:::
+
+:::
+
+::::
+
+::: {.fragment}
+
+We'll cover **plotly express** as this is typically able to do everything we need.
+
+:::
+
+
+
+
+## Line plot from arrays {.short-code}
+
+We can create a line plot from two lists or arrays, like we did with matplotlib.
+
+Here, we pass them to `px.line()` as `x` and `y`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="1-9"}
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot from arrays {.short-code}
+
+The title is set in `px.line()`. The axis titles are set with `fig.update_layout()`.
+
+In `update_layout`, we can also set the height and width. By default, it will automatically resize to the available space. Here, we have set the height but allowed automatic width.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="10-17"}
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot from arrays {.short-code}
+
+`fig.show()` displays the figure.
+
+When we hover over the plot, we can see it is interactive.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="18"}
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot from dataframe {.short-code}
+
+With plotly, we can also work from a dataframe, which will likely be most typical in your work. We can pass it as `data_frame` then give the column names for `x` and `y`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="4-14"}
+{{< include code/plotly_line_df.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line_df.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot - multiple lines and style {.short-code}
+
+For multiple lines, plotly works best with **long format** data: one row per observation, with a column saying which group they belong to. Our data is currently **wide** (one column per clinic), so `melt()` reshapes it.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="4-12"}
+{{< include code/plotly_line_multiline.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+import pandas as pd
+
+df = pd.DataFrame(
+    {
+        "time": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "clinic_a": [3, 7, 2, 1, 4, 8, 1, 2, 3, 12],
+        "clinic_b": [5, 4, 6, 3, 7, 5, 4, 6, 8, 9],
+    }
+)
+
+df_long = df.melt(id_vars="time", var_name="clinic", value_name="patients")
+
+print(df_long)
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot - multiple lines and style {.short-code}
+
+In `px.line()`, we provide the grouping column `"clinic"` to set the `color` and `line_dash` to vary by clinic. A legend is provided automatically.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="14-19"}
+{{< include code/plotly_line_multiline.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line_multiline.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Bar chart {.short-code}
+
+Creating a bar chart with `px.bar()` works in a similar way...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotly_bar.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_bar.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Scatter plot {.short-code}
+
+...As do scatter plots with `px.scatter()`...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotly_scatter.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_scatter.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Saving figures
+
+Figures can be saved as static or interactive images.
+
+<br>
+
+**Static:** First install kaleido with `pip install kaleido`. You can then run:
+
+```{.python}
+fig.write_image("fig1.png")
+```
+
+<br>
+
+**Interactive:** Use the `write_html` method:
+
+```{.python}
+fig.write_html("fig1.html")
+```
+
+
+
+
+# Other plotting libraries
+
+
+
+
+## plotnine
+
+<br>
+
+If you've come from R and made use of the `ggplot` library, you might like plotnine!
+
+Install it with `pip install plotnine`.
+
+<br>
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotnine.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+<div style="margin-top: -3em;">
+
+```{python}
+#| echo: false
+{{< include code/plotnine.py >}}
+```
+
+</div>
+
+:::
+
+::::
+
+
+
+
+## seaborn
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Seaborn (`pip install seaborn`) builds on matplotlib. You may find that some graph types not supported or hard to build in matplotlib are easily provided by seaborn.
+
+<br>
+
+```{.python}
+{{< include code/seaborn.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+<div style="margin-top: -3em;">
+
+```{python}
+#| echo: false
+{{< include code/seaborn.py >}}
+```
+
+</div>
+
+:::
+
+::::
+
+# Exercise 2
+
+
+
+
+## Exercise 2
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+Recreate the charts from Exercise 1 using plotly. These include:
+
+1. Creating a scatterplot.
+2. Creating a histogram with 50 bins.
+3. Creating a line graph with multiple lines.
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="40%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+?? minutes
+:::
+:::
+
+::: {.callout-tip}
+
+For task 2, we have again left it for you to figure out how to create a histogram! Check out the plotly express documentation: <https://plotly.com/python/histograms/>.
+
+:::
+
+::: {.callout-note title="Extension"}
+
+Try altering the information shown when hovering over the plot (<https://plotly.com/python/hover-text-and-formatting/>).
+
+:::
+
+:::
+
+::::
