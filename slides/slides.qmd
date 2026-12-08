@@ -1,6 +1,8 @@
 ---
 title: "![](template/hsma_logo_tall_tagline_trimmed.png){width=500px}"
-format: revealjs
+format:
+  revealjs:
+    css: styles.css
 metadata-files:
   - template/slides.yml
 filters:
@@ -235,7 +237,7 @@ Do you think the message is clear?
 
 ::: {.column}
 
-![](images/ons_chart_1.png){height=550}
+![](images/ons_chart_2.png){height=550}
 
 :::
 
@@ -299,25 +301,29 @@ Add a note in the title or caption explaining e.g. "Error bars show 95% confiden
 
 ## Make it readable for everyone
 
-label axises with units
+:::: {.columns}
 
-define abbreviations if not in chart then define in caption of chart
+::: {.column width="60%"}
 
-use high contrast colours. put chart into website like
-https://www.color-blindness.com/coblis-color-blindness-simulator/
+<br><br>
 
-use linestyle and labels and things so not all just on colour.
+* Label X and Y axis with units.
 
+* Define abbreviations (in chart or figure caption).
 
+* Don't just depend on colour - use linestyle and labels.
 
+* Use high contrast colours - sites like <https://www.color-blindness.com/coblis-color-blindness-simulator/> are very handy!
 
-## colour telling a story
+:::
 
-think about meaning behind colours...
+::: {.column width="35%"}
 
-red green etc...
+![](images/colour_blindness_simulator.png)
 
-branding... nhs branding... trust identity... etc.
+:::
+
+::::
 
 
 
@@ -795,18 +801,459 @@ If you manage to finish all the tasks, generate some further plots of your choos
 
 ## Plotly
 
-TODO
-(Brand new to session, though there's a little on it in the Python ebook)
+:::: {.columns}
+
+::: {.column width="40%"}
+
+![](images/matplotlib.png){height=200px}
+
+Matplotlib is great for **static** plots, like those in reports and papers.
+
+:::
+
+::: {.column .fragment width="60%"}
+
+![](images/plotly.png){height=200px}
+
+**Plotly** makes **interactive** plots. You can hover to see values, zoom, pan, and click legend items to hide or show lines. This makes it a good fit for apps and websites.
+
+:::
+
+::::
+
+::: {.callout-note .fragment}
+
+Both libraries can do both jobs. Matplotlib can be made interactive, and plotly can export static images. These are just the typical uses.
+
+:::
 
 
 
 
-# plotnine
+## Plotly express
+
+We can install plotly using `pip install plotly`.
+
+Once installed, we can choose between using...
+
+:::: {.columns}
+
+::: {.column .fragment width="50%"}
+
+::: {.value-box title="Plotly express" align="center" width="90%" title-font-size="100%" font-size="95%" color="bg-green"}
+
+`import plotly.express as px`
+
+User-friendly, minimal code required to build charts, less customisation.
+
+:::
+
+:::
+
+::: {.column .fragment width="50%"}
+
+::: {.value-box title="Plotly graph objects" align="center" width="90%" title-font-size="95%" font-size="100%" color="bg-amber"}
+
+`import plotly.graph_objects as go`
+
+More complicated, but more control and customisation.
+
+:::
+
+:::
+
+::::
+
+::: {.fragment}
+
+We'll cover **plotly express** as this is typically able to do everything we need.
+
+:::
+
+
+
+
+## Line plot from arrays {.short-code}
+
+We can create a line plot from two lists or arrays, like we did with matplotlib.
+
+Here, we pass them to `px.line()` as `x` and `y`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="1-9"}
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot from arrays {.short-code}
+
+The title is set in `px.line()`. The axis titles are set with `fig.update_layout()`.
+
+In `update_layout`, we can also set the height and width. By default, it will automatically resize to the available space. Here, we have set the height but allowed automatic width.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="10-17"}
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot from arrays {.short-code}
+
+`fig.show()` displays the figure.
+
+When we hover over the plot, we can see it is interactive.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="18"}
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot from dataframe {.short-code}
+
+With plotly, we can also work from a dataframe, which will likely be most typical in your work. We can pass it as `data_frame` then give the column names for `x` and `y`.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="4-14"}
+{{< include code/plotly_line_df.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line_df.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot - multiple lines and style {.short-code}
+
+For multiple lines, plotly works best with **long format** data: one row per observation, with a column saying which group they belong to. Our data is currently **wide** (one column per clinic), so `melt()` reshapes it.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="4-12"}
+{{< include code/plotly_line_multiline.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+import pandas as pd
+
+df = pd.DataFrame(
+    {
+        "time": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "clinic_a": [3, 7, 2, 1, 4, 8, 1, 2, 3, 12],
+        "clinic_b": [5, 4, 6, 3, 7, 5, 4, 6, 8, 9],
+    }
+)
+
+df_long = df.melt(id_vars="time", var_name="clinic", value_name="patients")
+
+print(df_long)
+```
+
+:::
+
+::::
+
+
+
+
+## Line plot - multiple lines and style {.short-code}
+
+In `px.line()`, we provide the grouping column `"clinic"` to set the `color` and `line_dash` to vary by clinic. A legend is provided automatically.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="14-19"}
+{{< include code/plotly_line_multiline.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_line_multiline.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Bar chart {.short-code}
+
+Creating a bar chart with `px.bar()` works in a similar way...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotly_bar.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_bar.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Scatter plot {.short-code}
+
+...As do scatter plots with `px.scatter()`...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotly_scatter.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_scatter.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Saving figures
+
+Figures can be saved as static or interactive images.
+
+<br>
+
+**Static:** First install kaleido with `pip install kaleido`. You can then run:
+
+```{.python}
+fig.write_image("fig1.png")
+```
+
+<br>
+
+**Interactive:** Use the `write_html` method:
+
+```{.python}
+fig.write_html("fig1.html")
+```
+
+
+
+
+# Other plotting libraries
 
 
 
 
 ## plotnine
 
-TODO
-(More similar to ggplot2, if they've come from R)
+<br>
+
+If you've come from R and made use of the `ggplot` library, you might like plotnine!
+
+Install it with `pip install plotnine`.
+
+<br>
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotnine.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+<div style="margin-top: -3em;">
+
+```{python}
+#| echo: false
+{{< include code/plotnine.py >}}
+```
+
+</div>
+
+:::
+
+::::
+
+
+
+
+## seaborn
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Seaborn (`pip install seaborn`) builds on matplotlib. You may find that some graph types not supported or hard to build in matplotlib are easily provided by seaborn.
+
+<br>
+
+```{.python}
+{{< include code/seaborn.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+<div style="margin-top: -3em;">
+
+```{python}
+#| echo: false
+{{< include code/seaborn.py >}}
+```
+
+</div>
+
+:::
+
+::::
+
+# Exercise 2
+
+
+
+
+## Exercise 2
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+Recreate the charts from Exercise 1 using plotly. These include:
+
+1. Creating a scatterplot.
+2. Creating a histogram with 50 bins.
+3. Creating a line graph with multiple lines.
+
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="40%"}
+
+::: {style="display: flex; justify-content: flex-end;"}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="0" padding="0.4rem 1rem" width="350px"}
+?? minutes
+:::
+:::
+
+::: {.callout-tip}
+
+For task 2, we have again left it for you to figure out how to create a histogram! Check out the plotly express documentation: <https://plotly.com/python/histograms/>.
+
+:::
+
+::: {.callout-note title="Extension"}
+
+Try altering the information shown when hovering over the plot (<https://plotly.com/python/hover-text-and-formatting/>).
+
+:::
+
+:::
+
+::::
