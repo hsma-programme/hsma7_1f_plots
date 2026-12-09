@@ -38,7 +38,7 @@ Session 1F: Plotting in Python
 
 [Sammi Rosser - Presenter]{style="color: #7ac943;"}
 
-[*Slides created by Amy Heather, including content adapted from<br>HSMA-6 slides by ?*]{style="color: #497828;"}
+[*Slides created by Amy Heather, including content adapted from<br>HSMA-6 slides by Dan Chalk*]{style="color: #497828;"}
 
 [**And so the plot thickens**]{style="color: #ffe600;"}
 
@@ -75,13 +75,57 @@ Session 1F: Plotting in Python
 
 
 
-# Data visualisation
+# Graphs
 
 
 
 
+## So what is a graph? Let's start with some terminology...
 
-## Data visualisation
+:::: {.columns}
+
+::: {.column width="60%"}
+
+**Figures:**
+
+Any visual (e.g., charts, photos, maps, drawings, diagrams).
+
+<br>
+
+::: {.fragment}
+**Charts:**
+
+Visual representation of data or processes (e.g., bar charts, scatter charts, flow charts, Gantt charts).
+:::
+
+<br>
+
+::: {.fragment}
+**Graphs:**
+
+Plotting numerical relationships or trends.
+:::
+
+:::
+
+::: {.column width="40%"}
+
+![](gif/look_at_this_graph.gif)
+
+::: {.callout .fragment title="Terminology tongue/brain twister"}
+
+"*All charts are figures but not all figures are charts. All graphs are charts but not all charts are graphs.*"
+
+:::
+
+:::
+
+::::
+
+
+
+
+## Charts
 
 Charts help us spot patterns and share findings quickly.
 
@@ -196,134 +240,6 @@ In this section we'll cover a few principles to follow before we start plotting.
 </div>
 
 :::::
-
-
-
-
-## Think about the message you are trying to convey {.slide data-menu-title="Think about the message you are trying to convey (bad chart)"}
-
-:::: {.columns}
-
-::: {.column}
-
-![](images/ons_chart_1.png){height=550}
-
-:::
-
-::: {.column}
-
-<br><br>
-
-This is an example from the Office for National Statistics [Data visualisation guidance](https://service-manual.ons.gov.uk/data-visualisation/guidance/principles).
-
-<br>
-
-They want to show that **population growth was highest in the East of England**.
-
-<br>
-
-Do you think the message is clear?
-
-:::
-
-::::
-
-
-
-
-## Think about the message you are trying to convey {.slide data-menu-title="Think about the message you are trying to convey (good chart)"}
-
-:::: {.columns}
-
-::: {.column}
-
-![](images/ons_chart_2.png){height=550}
-
-:::
-
-::: {.column}
-
-<br><br><br>
-
-How about now?
-
-<br>
-
-Plotting the percentage change and ordering bars from highest to lowest makes it easy for users to quickly see how fast each region has grown compared to one another.
-
-:::
-
-::::
-
-
-
-
-## Incorporate uncertainty
-
-:::: {.columns}
-
-::: {.column width="75%"}
-
-<br><br>
-
-Most numbers we plot are estimates, not exact values. For example, they might come from a sample, or be based on small counts.
-
-If we only plot a single value, it can look more certain than it really is.
-
-<br>
-
-Show the uncertainty where you can:
-
-- **Error bars** show a range around each value, such as a 95% confidence interval.
-
-- **Shaded bands** do the same for a line.
-
-Add a note in the title or caption explaining e.g. "Error bars show 95% confidence intervals".
-
-:::
-
-::: {.column width="25%"}
-
-![](gif/you_sure.gif)
-
-![](gif/think_so.gif)
-
-<br>
-
-:::
-
-::::
-
-
-
-
-
-
-## Make it readable for everyone
-
-:::: {.columns}
-
-::: {.column width="60%"}
-
-<br><br>
-
-* Label X and Y axis with units.
-
-* Define abbreviations (in chart or figure caption).
-
-* Don't just depend on colour - use linestyle and labels.
-
-* Use high contrast colours - sites like <https://www.color-blindness.com/coblis-color-blindness-simulator/> are very handy!
-
-:::
-
-::: {.column width="35%"}
-
-![](images/colour_blindness_simulator.png)
-
-:::
-
-::::
 
 
 
@@ -873,7 +789,7 @@ We'll cover **plotly express** as this is typically able to do everything we nee
 
 
 
-## Line plot from arrays {.short-code} {.slide data-menu-title="Line plot (px.line)"}
+## Line plot from arrays {.short-code .slide data-menu-title="Line plot (px.line)"}
 
 We can create a line plot from two lists or arrays, like we did with matplotlib.
 
@@ -903,7 +819,7 @@ Here, we pass them to `px.line()` as `x` and `y`.
 
 
 
-## Line plot from arrays {.short-code} {.slide data-menu-title="Line plot (labels & layout)"}
+## Line plot from arrays {.short-code .slide data-menu-title="Line plot (labels & layout)"}
 
 The title is set in `px.line()`. The axis titles are set with `fig.update_layout()`.
 
@@ -933,7 +849,7 @@ In `update_layout`, we can also set the height and width. By default, it will au
 
 
 
-## Line plot from arrays {.short-code} {.slide data-menu-title="fig.show()"}
+## Line plot from arrays {.short-code .slide data-menu-title="fig.show()"}
 
 `fig.show()` displays the figure.
 
@@ -991,7 +907,7 @@ With plotly, we can also work from a dataframe, which will likely be most typica
 
 
 
-## Line plot - multiple lines and style {.short-code} {.slide data-menu-title="Line plot - multiple lines and style (reshape)"}
+## Line plot - multiple lines and style {.short-code .slide data-menu-title="Line plot - multiple lines and style (reshape)"}
 
 For multiple lines, plotly works best with **long format** data: one row per observation, with a column saying which group they belong to. Our data is currently **wide** (one column per clinic), so `melt()` reshapes it.
 
@@ -1031,7 +947,7 @@ print(df_long)
 
 
 
-## Line plot - multiple lines and style {.short-code} {.slide data-menu-title="Line plot - multiple lines and style (plot)"}
+## Line plot - multiple lines and style {.short-code .slide data-menu-title="Line plot - multiple lines and style (plot)"}
 
 In `px.line()`, we provide the grouping column `"clinic"` to set the `color` and `line_dash` to vary by clinic. A legend is provided automatically.
 
@@ -1253,6 +1169,144 @@ For task 2, we have again left it for you to figure out how to create a histogra
 Try altering the information shown when hovering over the plot (<https://plotly.com/python/hover-text-and-formatting/>).
 
 :::
+
+:::
+
+::::
+
+
+
+
+# Best practice for data visualisation
+
+
+
+
+## Best practice for data visualisation
+
+
+
+
+## Think about the message you are trying to convey {.slide data-menu-title="Think about the message you are trying to convey (bad chart)"}
+
+:::: {.columns}
+
+::: {.column}
+
+![](images/ons_chart_1.png){height=550}
+
+:::
+
+::: {.column}
+
+<br><br>
+
+This is an example from the Office for National Statistics [Data visualisation guidance](https://service-manual.ons.gov.uk/data-visualisation/guidance/principles).
+
+<br>
+
+They want to show that **population growth was highest in the East of England**.
+
+<br>
+
+Do you think the message is clear?
+
+:::
+
+::::
+
+
+
+
+## Think about the message you are trying to convey {.slide data-menu-title="Think about the message you are trying to convey (good chart)"}
+
+:::: {.columns}
+
+::: {.column}
+
+![](images/ons_chart_2.png){height=550}
+
+:::
+
+::: {.column}
+
+<br><br><br>
+
+How about now?
+
+<br>
+
+Plotting the percentage change and ordering bars from highest to lowest makes it easy for users to quickly see how fast each region has grown compared to one another.
+
+:::
+
+::::
+
+
+
+
+## Incorporate uncertainty
+
+:::: {.columns}
+
+::: {.column width="75%"}
+
+<br><br>
+
+Most numbers we plot are estimates, not exact values. For example, they might come from a sample, or be based on small counts.
+
+If we only plot a single value, it can look more certain than it really is.
+
+<br>
+
+Show the uncertainty where you can:
+
+- **Error bars** show a range around each value, such as a 95% confidence interval.
+
+- **Shaded bands** do the same for a line.
+
+Add a note in the title or caption explaining e.g. "Error bars show 95% confidence intervals".
+
+:::
+
+::: {.column width="25%"}
+
+![](gif/you_sure.gif)
+
+![](gif/think_so.gif)
+
+<br>
+
+:::
+
+::::
+
+
+
+
+
+
+## Make it readable for everyone
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+<br><br>
+
+* Label X and Y axis with units.
+
+* Define abbreviations (in chart or figure caption).
+
+* Don't just depend on colour - use linestyle and labels.
+
+* Use high contrast colours - sites like <https://www.color-blindness.com/coblis-color-blindness-simulator/> are very handy!
+
+:::
+
+::: {.column width="35%"}
+
+![](images/colour_blindness_simulator.png)
 
 :::
 
