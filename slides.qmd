@@ -94,7 +94,7 @@ In this section we'll cover a few principles to follow before we start plotting.
 
 
 
-## Pick the chart for the question
+## Pick the chart for the question {.slide data-menu-title="Pick the chart for the question (part 1)"}
 
 ::::: {style="font-size:85%;"}
 
@@ -146,7 +146,7 @@ In this section we'll cover a few principles to follow before we start plotting.
 
 
 
-## Pick the chart for the question
+## Pick the chart for the question {.slide data-menu-title="Pick the chart for the question (part 2)"}
 
 
 ::::: {style="font-size:85%;"}
@@ -200,7 +200,7 @@ In this section we'll cover a few principles to follow before we start plotting.
 
 
 
-## Think about the message you are trying to convey
+## Think about the message you are trying to convey {.slide data-menu-title="Think about the message you are trying to convey (bad chart)"}
 
 :::: {.columns}
 
@@ -231,7 +231,7 @@ Do you think the message is clear?
 
 
 
-## Think about the message you are trying to convey
+## Think about the message you are trying to convey {.slide data-menu-title="Think about the message you are trying to convey (good chart)"}
 
 :::: {.columns}
 
@@ -487,7 +487,7 @@ We are going to demonstrate a few examples: line plots, bar charts and scatter p
 
 
 
-## Line plot
+## Line plot {.slide data-menu-title="Line plot (set-up)"}
 
 First, we import matplotlib, create our dataset and set up our figure and axes objects.
 
@@ -515,7 +515,7 @@ First, we import matplotlib, create our dataset and set up our figure and axes o
 
 
 
-## Line plot
+## Line plot {.slide data-menu-title="Line plot (ax.plot & labels)"}
 
 To create a line plot we can use `ax.plot()`.
 
@@ -545,7 +545,7 @@ We create labels with `set_xlabel()`, `set_ylabel()` and `set_title`.
 
 
 
-## Line plot
+## Line plot {.slide data-menu-title="Line plot (plt.show)"}
 
 At the end of your plotting code, `plt.show()` displays the figure.
 
@@ -873,7 +873,7 @@ We'll cover **plotly express** as this is typically able to do everything we nee
 
 
 
-## Line plot from arrays {.short-code}
+## Line plot from arrays {.short-code} {.slide data-menu-title="Line plot (px.line)"}
 
 We can create a line plot from two lists or arrays, like we did with matplotlib.
 
@@ -903,7 +903,7 @@ Here, we pass them to `px.line()` as `x` and `y`.
 
 
 
-## Line plot from arrays {.short-code}
+## Line plot from arrays {.short-code} {.slide data-menu-title="Line plot (labels & layout)"}
 
 The title is set in `px.line()`. The axis titles are set with `fig.update_layout()`.
 
@@ -933,7 +933,7 @@ In `update_layout`, we can also set the height and width. By default, it will au
 
 
 
-## Line plot from arrays {.short-code}
+## Line plot from arrays {.short-code} {.slide data-menu-title="fig.show()"}
 
 `fig.show()` displays the figure.
 
@@ -991,7 +991,7 @@ With plotly, we can also work from a dataframe, which will likely be most typica
 
 
 
-## Line plot - multiple lines and style {.short-code}
+## Line plot - multiple lines and style {.short-code} {.slide data-menu-title="Line plot - multiple lines and style (reshape)"}
 
 For multiple lines, plotly works best with **long format** data: one row per observation, with a column saying which group they belong to. Our data is currently **wide** (one column per clinic), so `melt()` reshapes it.
 
@@ -1031,7 +1031,7 @@ print(df_long)
 
 
 
-## Line plot - multiple lines and style {.short-code}
+## Line plot - multiple lines and style {.short-code} {.slide data-menu-title="Line plot - multiple lines and style (plot)"}
 
 In `px.line()`, we provide the grouping column `"clinic"` to set the `color` and `line_dash` to vary by clinic. A legend is provided automatically.
 
