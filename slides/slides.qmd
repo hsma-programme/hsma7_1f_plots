@@ -80,41 +80,41 @@ Session 1F: Plotting in Python
 
 
 
-## So what is a graph? Let's start with some terminology...
+## Graphs
 
 :::: {.columns}
 
-::: {.column width="60%"}
+::: {.column width="70%"}
 
-**Figures:**
+Graphs help us spot patterns and share findings quickly.
 
-Any visual (e.g., charts, photos, maps, drawings, diagrams).
+A good graph makes one point clearly. A bad graph hides it.
+
+![](gif/look_at_this_graph.gif)
 
 <br>
 
 ::: {.fragment}
-**Charts:**
-
-Visual representation of data or processes (e.g., bar charts, scatter charts, flow charts, Gantt charts).
+In this section, we'll start by introducing some **key graph types**. It's important to pick the right graph for the task at hand.
 :::
+
+:::
+
+::: {.column width="2%"}
+
+:::
+
+::: {.column width="28%"}
 
 <br>
 
-::: {.fragment}
-**Graphs:**
+::: {.callout-note .fragment title="Terminology"}
 
-Plotting numerical relationships or trends.
-:::
+**Figures:** Any visual (e.g., charts, photos, maps, drawings, diagrams).
 
-:::
+**Charts:** Visual representation of data or processes (e.g., bar charts, scatter charts, flow charts, Gantt charts).
 
-::: {.column width="40%"}
-
-![](gif/look_at_this_graph.gif)
-
-::: {.callout .fragment title="Terminology tongue/brain twister"}
-
-"*All charts are figures but not all figures are charts. All graphs are charts but not all charts are graphs.*"
+**Graphs:** Plotting numerical relationships or trends.
 
 :::
 
@@ -125,121 +125,325 @@ Plotting numerical relationships or trends.
 
 
 
-## Charts
 
-Charts help us spot patterns and share findings quickly.
-
-A good chart makes one point clearly. A bad chart hides it.
-
-In this section we'll cover a few principles to follow before we start plotting.
-
-![](gif/look_at_this_graph.gif)
-
-
-
-
-## Pick the chart for the question {.slide data-menu-title="Pick the chart for the question (part 1)"}
-
-::::: {style="font-size:85%;"}
+## Scatter plots
 
 :::: {.columns}
 
-::: {.column width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_line.png){height=200}
-
-**Line:** a trend over time
+![](images/plot_scatter.png)
 
 :::
 
-::: {.column .fragment width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_bar.png){height=200}
+::: {.value-box title="Purpose" font-size="100%" title-font-size="100%" align="center" color="bg-teal"}
 
-**Bar:** comparing categories
+Show the relationship between two variables
+
+:::
+
 :::
 
 ::::
 
-<div style="margin-top: -1em;">
+
+
+
+## Interpreting a scatter plot
 
 :::: {.columns}
 
-::: {.column .fragment width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_scatter.png){height=200}
+```{python}
+#| echo: false
+import numpy as np, matplotlib.pyplot as plt
+rng = np.random.default_rng(1)
 
-**Scatter:** relationship between two numbers
+def plot(x, y, xl, yl, t, line=True):
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.scatter(x, y, alpha=.7)
+    if line:
+        m, c = np.polyfit(x, y, 1); xs = np.array([x.min(), x.max()])
+        ax.plot(xs, m*xs + c, color="red")
+    ax.set_xlabel(xl)
+    ax.set_ylabel(yl)
+    ax.set_title(t)
+    fig.tight_layout()
+
+age = rng.uniform(20, 85, 80)
+```
+
+```{python}
+#| echo: false
+bp = 95+.6*age+rng.normal(0,4,80)
+plot(age, bp, "Age (years)", "Systolic BP (mmHg)", "Strong positive", line=False)
+```
 
 :::
 
-::: {.column .fragment width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_histogram.png){height=200}
+**Example:** Age vs. systolic blood pressure
 
-**Histogram:** distribution of values for one group
+<br>
+
+We can see that blood pressure tends to increase with age.
+
+This is a **positive relationship**: as one variable rises, so does the other.
 
 :::
 
 ::::
 
-</div>
-
-:::::
 
 
 
-
-## Pick the chart for the question {.slide data-menu-title="Pick the chart for the question (part 2)"}
-
-
-::::: {style="font-size:85%;"}
+## Interpreting a scatter plot
 
 :::: {.columns}
 
-::: {.column width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_box.png){height=200}
-
-**Boxplot:** compare the spread of values between groups
+```{python}
+#| echo: false
+plot(age, bp, "Age (years)", "Systolic BP (mmHg)", "Strong positive")
+```
 
 :::
 
-::: {.column .fragment width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_map.png){height=200}
+**Example:** Age vs. systolic blood pressure
 
-**Chloropleth map:** colour areas by their value
+<br>
+
+We can add a "line of best fit". This can be determined via **linear regression**, which finds the single straight line that minimises the sum of squared vertical distances (residuals) between each data point and the line.
 
 :::
 
 ::::
 
-<div style="margin-top: -1em;">
+
+
+
+## Interpreting a scatter plot
+
+```{python}
+#| echo: false
+plot(age, 95+.6*age+rng.normal(0,18,80), "Age (years)", "Systolic BP (mmHg)", "Weak positive")
+```
+
+```{python}
+#| echo: false
+ex = rng.uniform(0, 10, 80)
+plot(ex, 150-4*ex+rng.normal(0,6,80), "Exercise (hours/week)", "Resting heart rate (bpm)", "Negative")
+```
+
+```{python}
+#| echo: false
+h = rng.uniform(150, 195, 80)
+plot(h, rng.normal(120,12,80), "Height (cm)", "Systolic BP (mmHg)", "No relationship", line=False)
+```
+
+```{python}
+#| echo: false
+t = rng.uniform(5, 30, 60)
+plot(t, 20+3*t+rng.normal(0,12,60), "Ice cream sales (£000s)", "Shark attacks per month", "Correlated, but not causal")
+```
+
+
+
+
+## Line charts
 
 :::: {.columns}
 
-::: {.column .fragment width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_spc.png){height=200}
+![](images/plot_line.png)
 
-**SPC chart:** measure changing over time, with expected range
 
 :::
 
-::: {.column .fragment width="33%"}
+::: {.column width="50%"}
 
-![](images/plot_grouped_bar.png){height=200}
+**Purpose:** Show a trend over time.
 
-**Grouped bar:** compare categories across groups
+**Examples:**
 
 :::
 
 ::::
 
-</div>
 
-:::::
+
+
+## Bar charts
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plot_bar.png)
+
+:::
+
+::: {.column width="50%"}
+
+**Purpose:** Comparing categories.
+
+**Examples:**
+
+TODO: explain how there are other charts that can show this, but this is often better (e.g., pie charts, doughnut charts) (although someimtes pie charts are good...)
+
+:::
+
+::::
+
+
+
+
+## Grouped bar charts
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plot_grouped_bar.png)
+
+:::
+
+::: {.column width="50%"}
+
+**Purpose:** Compare categories across groups
+
+**Examples:**
+
+TODO: explain how there are other chart types that can show this, but why this is simpler
+
+:::
+
+::::
+
+
+
+
+## Histograms
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plot_histogram.png)
+
+:::
+
+::: {.column width="50%"}
+
+**Purpose:** Distribution of values for one group
+
+**Examples:**
+
+TODO: explain more clearly
+no space between bars
+difference to bar chart
+purpsose of histogram
+the concept of bins
+histogram frequency v.s., density
+
+:::
+
+::::
+
+
+
+
+## Box plots
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plot_box.png)
+
+:::
+
+::: {.column width="50%"}
+
+**Purpose:** Compare the spread of values between groups
+
+**Examples:**
+
+TODO: explain how to interpret boxplots
+mention how you can show points next to it
+mention violin plots
+
+:::
+
+::::
+
+
+
+
+## Heatmaps
+
+TODO: Add
+
+
+
+
+## Chloropleth maps
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plot_map.png)
+
+:::
+
+::: {.column width="50%"}
+
+**Purpose:** Colour areas by their value
+
+**Examples:**
+
+:::
+
+::::
+
+
+
+
+## Sankey diagrams
+
+TODO: add
+
+
+
+
+## SPC charts
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](images/plot_spc.png)
+
+:::
+
+::: {.column width="50%"}
+
+**Purpose:** Measure changing over time, with expected range
+
+**Examples:**
+
+:::
+
+::::
 
 
 
