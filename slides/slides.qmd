@@ -160,7 +160,10 @@ Show the relationship between two variables
 ```{python}
 #| echo: false
 import numpy as np, matplotlib.pyplot as plt
+
+
 rng = np.random.default_rng(1)
+
 
 def plot(x, y, xl, yl, t, line=True):
     fig, ax = plt.subplots(figsize=(5, 4))
@@ -172,6 +175,7 @@ def plot(x, y, xl, yl, t, line=True):
     ax.set_ylabel(yl)
     ax.set_title(t)
     fig.tight_layout()
+
 
 age = rng.uniform(20, 85, 80)
 ```
@@ -229,30 +233,29 @@ We can add a "line of best fit". This can be determined via **linear regression*
 
 
 
-## Interpreting a scatter plot
+## Always remember...
 
-```{python}
-#| echo: false
-plot(age, 95+.6*age+rng.normal(0,18,80), "Age (years)", "Systolic BP (mmHg)", "Weak positive")
-```
+::: {.columns}
 
-```{python}
-#| echo: false
-ex = rng.uniform(0, 10, 80)
-plot(ex, 150-4*ex+rng.normal(0,6,80), "Exercise (hours/week)", "Resting heart rate (bpm)", "Negative")
-```
+::: {.column width="40%"}
 
-```{python}
-#| echo: false
-h = rng.uniform(150, 195, 80)
-plot(h, rng.normal(120,12,80), "Height (cm)", "Systolic BP (mmHg)", "No relationship", line=False)
-```
+![](gif/correlation_causation.gif)
+
+:::
+
+::: {.column width="60%"}
 
 ```{python}
 #| echo: false
 t = rng.uniform(5, 30, 60)
-plot(t, 20+3*t+rng.normal(0,12,60), "Ice cream sales (£000s)", "Shark attacks per month", "Correlated, but not causal")
+plot(t, 20+3*t+rng.normal(0,12,60), "Ice cream sales (£000s)", "Shark attacks per month", "Ice cream sales cause shark attacks?", line=False)
 ```
+
+A hidden **confounder**, hot weather, drives both: more people buy ice cream and more swim in the sea.
+
+:::
+
+::::
 
 
 
@@ -270,9 +273,208 @@ plot(t, 20+3*t+rng.normal(0,12,60), "Ice cream sales (£000s)", "Shark attacks p
 
 ::: {.column width="50%"}
 
-**Purpose:** Show a trend over time.
+::: {.value-box title="Purpose" font-size="100%" title-font-size="100%" align="center" color="bg-teal"}
 
-**Examples:**
+Show a trend over time
+
+:::
+
+:::
+
+::::
+
+
+
+
+## Interpreting a line chart
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+months = np.arange(1, 25)
+wait = 62 - 0.8*months + rng.normal(0, 2.5, 24)
+
+def line(ax_setup=None):
+    fig, ax = plt.subplots(figsize=(5, 4))
+    return fig, ax
+
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.plot(months, wait, marker="o")
+ax.set_xlabel("Month")
+ax.set_ylabel("Average A&E wait (minutes)")
+ax.set_title("A&E waiting time over 24 months")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:** Average A&E waiting time by month
+
+<br>
+
+Joining the points helps us see the overall trend: waiting times are falling.
+
+:::
+
+::::
+
+
+
+
+## Interpreting a line chart
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.plot(months, wait, marker="o", alpha=.7)
+m, c = np.polyfit(months, wait, 1)
+ax.plot(months, m*months + c, color="red")
+ax.set_xlabel("Month")
+ax.set_ylabel("Average A&E wait (minutes)")
+ax.set_title("A&E waiting time with trend line")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:** Average A&E waiting time by month
+
+<br>
+
+Joining the points helps us see the overall trend: waiting times are falling.
+
+We can use linear regression again to add a trend line. The **slope** of the trend line is the average change per month. Here, waiting times fall by roughly 0.8 minutes each month.
+
+:::
+
+::::
+
+
+
+
+## Comparing groups with multiple lines
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+a = 62 - 0.8*months + rng.normal(0, 2, 24)
+b = 55 - 0.2*months + rng.normal(0, 2, 24)
+c3 = 45 + 0.3*months + rng.normal(0, 2, 24)
+fig, ax = plt.subplots(figsize=(5, 4))
+for y, lab in [(a, "Hospital A"), (b, "Hospital B"), (c3, "Hospital C")]:
+    ax.plot(months, y, label=lab)
+ax.set_xlabel("Month")
+ax.set_ylabel("Average A&E wait (minutes)")
+ax.set_title("Waiting time by hospital")
+ax.legend()
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:** Average A&E waiting time by month
+
+<br>
+
+When plotted on the same axes, line charts are particularly effective for comparing groups-
+
+* Compare levels (who is higher?)
+* Compare trends (who is improving?)
+
+:::
+
+::::
+
+
+
+
+## Showing uncertainty: confidence intervals
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+n = 30
+true_mean = 130 - 0.5*months
+samples = true_mean[:, None] + rng.normal(0, 12, (24, n))
+mean = samples.mean(axis=1)
+se = samples.std(axis=1, ddof=1) / np.sqrt(n)
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.plot(months, mean, color="C0")
+ax.fill_between(months, mean - 1.96*se, mean + 1.96*se, alpha=.25)
+ax.set_xlabel("Month")
+ax.set_ylabel("Mean systolic BP (mmHg)")
+ax.set_title("Monthly mean BP with 95% CI")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:** Mean systolic blood pressure per month. Average from a sample of patients, so it is an estimate, not the exact truth.
+
+::: {.fragment}
+The shaded band is the **95% confidence interval**: we can be 95% confident the true average lies within it.
+:::
+
+::: {.fragment}
+A **wider band** means more uncertainty, for example when patients vary a lot or fewer are sampled.
+:::
+
+:::
+
+::::
+
+
+
+
+## Choosing a confidence level
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.plot(months, mean, color="C0")
+ax.fill_between(months, mean - 1.96*se, mean + 1.96*se, color="C0", alpha=.2, label="95% CI")
+ax.fill_between(months, mean - 1.28*se, mean + 1.28*se, color="C0", alpha=.45, label="80% CI")
+ax.set_xlabel("Month")
+ax.set_ylabel("Mean systolic BP (mmHg)")
+ax.set_title("80% vs. 95% confidence interval")
+ax.legend()
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+The same data can be shown with different confidence levels.
+
+<br>
+
+An **80% confidence interval** is **narrower** than a 95% one. This is because we are accepting a bigger chance (20% instead of 5%) of missing the true average.
 
 :::
 
@@ -293,11 +495,91 @@ plot(t, 20+3*t+rng.normal(0,12,60), "Ice cream sales (£000s)", "Shark attacks p
 
 ::: {.column width="50%"}
 
-**Purpose:** Comparing categories.
+::: {.value-box title="Purpose" font-size="100%" title-font-size="100%" align="center" color="bg-teal"}
 
-**Examples:**
+Comparing categories
 
-TODO: explain how there are other charts that can show this, but this is often better (e.g., pie charts, doughnut charts) (although someimtes pie charts are good...)
+:::
+
+<br>
+
+::: {.fragment style="font-size: 90%;"}
+
+Pie and doughnut charts can show categories too, but bars are usually better. We compare bar **lengths** from a common baseline far more accurately than **angles** or areas ([Zhao & Caschler 2022](https://doi.org/10.3389/fpsyg.2022.991420)).
+
+:::
+
+:::
+
+::::
+
+
+
+
+
+## Interpreting a bar chart
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+n = 30
+groups = ["Standard rehab", "Exercise app", "Supervised physio"]
+true_means =[33, 40, 42]
+data = [rng.normal(m, 8, n) for m in true_means]
+means = [d.mean() for d in data]
+errs = [1.96 * d.std(ddof=1) / np.sqrt(n) for d in data]
+
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.bar(groups, means, color=["C1", "C0", "C2"])
+ax.set_ylabel("Mean recovery time (days)")
+ax.set_title("Recovery time after knee surgery")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:**  Mean recovery time after knee surgery, by rehabilitation programme
+
+<br>
+
+Compare the heights: patients with supervised physio recovered fastest on average.
+
+:::
+
+::::
+
+
+
+
+## Showing uncertainty: error bars
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.bar(groups, means, yerr=errs, capsize=8, color=["C1", "C0", "C2"])
+ax.set_ylabel("Mean recovery time (days)")
+ax.set_title("Recovery time with 95% CI")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:**  Mean recovery time after knee surgery, by rehabilitation programme
+
+<br>
+
+In a bar chart, the 95% confidence interval is represented using **error bars**.
 
 :::
 
@@ -312,22 +594,51 @@ TODO: explain how there are other charts that can show this, but this is often b
 
 ::: {.column width="50%"}
 
-![](images/plot_grouped_bar.png)
+```{python}
+#| echo: false
+n = 30
+programmes = ["Standard rehab", "Exercise app", "Supervised physio"]
+true_f =[32, 39, 41]
+true_m =[34, 41, 43]
+f_data = [rng.normal(m, 8, n) for m in true_f]
+m_data = [rng.normal(m, 8, n) for m in true_m]
+
+def summarise(d):
+    return ([x.mean() for x in d],
+            [1.96 * x.std(ddof=1) / np.sqrt(n) for x in d])
+
+f_mean, f_err = summarise(f_data)
+m_mean, m_err = summarise(m_data)
+
+x = np.arange(3)
+w = 0.38
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.bar(x - w/2, f_mean, w, yerr=f_err, capsize=4, label="Female", color="C4")
+ax.bar(x + w/2, m_mean, w, yerr=m_err, capsize=4, label="Male", color="C0")
+ax.set_xticks(x)
+ax.set_xticklabels(programmes)
+ax.set_ylabel("Mean recovery time (days)")
+ax.set_title("Recovery time with 95% CI")
+ax.legend()
+fig.tight_layout()
+```
 
 :::
 
 ::: {.column width="50%"}
 
-**Purpose:** Compare categories across groups
+**Example:** Mean recovery time after knee surgery, by rehabilitation programme and sex
 
-**Examples:**
+<br>
 
-TODO: explain how there are other chart types that can show this, but why this is simpler
+Grouped bars let us compare:
+
+* Between rehabilitations programmes.
+* Between female and male patients for the same programmes.
 
 :::
 
 ::::
-
 
 
 
