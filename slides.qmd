@@ -1567,6 +1567,34 @@ To create a bar chart we use `ax.bar()`, which works in the same way as `ax.plot
 
 
 
+## Boxplots
+
+... And for boxplots, just use `ax.boxplot()`. Supply a list of lists (or arrays) to plot, one per box.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="9"}
+{{< include code/matplotlib_boxplot.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/matplotlib_boxplot.py >}}
+```
+
+:::
+
+::::
+
+
+
+
 ## Saving figures
 
 You can easily save your figure by adding the following after you've finished the plotting code:
@@ -1924,7 +1952,7 @@ Creating a bar chart with `px.bar()` works in a similar way...
 
 ::: {.column width="50%"}
 
-```{.python}
+```{.python code-line-numbers="11"}
 {{< include code/plotly_bar.py >}}
 ```
 
@@ -1952,7 +1980,7 @@ Creating a bar chart with `px.bar()` works in a similar way...
 
 ::: {.column width="50%"}
 
-```{.python}
+```{.python code-line-numbers="11-16"}
 {{< include code/plotly_scatter.py >}}
 ```
 
@@ -1963,6 +1991,34 @@ Creating a bar chart with `px.bar()` works in a similar way...
 ```{python}
 #| echo: false
 {{< include code/plotly_scatter.py >}}
+```
+
+:::
+
+::::
+
+
+
+
+## Box plot {.short-code}
+
+...And box plots with `px.box()`...
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python code-line-numbers="13-18"}
+{{< include code/plotly_boxplot.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+{{< include code/plotly_boxplot.py >}}
 ```
 
 :::
@@ -2002,11 +2058,74 @@ fig.write_html("fig1.html")
 
 ## plotnine
 
+<br>
+
 If you've come from R and made use of the `ggplot` library, you might like plotnine!
+
+Install it with `pip install plotnine`.
+
+<br>
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{.python}
+{{< include code/plotnine.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+<div style="margin-top: -3em;">
+
+```{python}
+#| echo: false
+{{< include code/plotnine.py >}}
+```
+
+</div>
+
+:::
+
+::::
+
+
+
 
 ## seaborn
 
+:::: {.columns}
+
+::: {.column width="50%"}
+
 Seaborn (`pip install seaborn`) builds on matplotlib. You may find that some graph types not supported or hard to build in matplotlib are easily provided by seaborn.
+
+<br>
+
+```{.python}
+{{< include code/seaborn.py >}}
+```
+
+:::
+
+::: {.column width="50%"}
+
+<div style="margin-top: -3em;">
+
+```{python}
+#| echo: false
+{{< include code/seaborn.py >}}
+```
+
+</div>
+
+:::
+
+::::
+
+
 
 
 # Exercise 2
