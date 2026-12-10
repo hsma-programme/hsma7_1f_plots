@@ -453,6 +453,8 @@ A **wider band** means more uncertainty, for example when patients vary a lot or
 
 ::: {.column width="50%"}
 
+<br>
+
 ```{python}
 #| echo: false
 fig, ax = plt.subplots(figsize=(5, 4))
@@ -470,11 +472,11 @@ fig.tight_layout()
 
 ::: {.column width="50%"}
 
-The same data can be shown with different confidence levels.
+An **80% confidence interval** is **narrower** than a 95% one. This is because we are accepting a bigger chance (20% instead of 5%) of missing the true average.
 
 <br>
 
-An **80% confidence interval** is **narrower** than a 95% one. This is because we are accepting a bigger chance (20% instead of 5%) of missing the true average.
+![](gif/confidence.gif){height=250px}
 
 :::
 
@@ -941,12 +943,15 @@ annotated_boxplot(["median", "q1", "q3", "hi", "lo", "outliers"])
 
 ::: {.column width="50%"}
 
-<br><br><br>
+<br>
 
 **Outliers:** unusually long (or short) stays.
 
 A dot is an outlier if it is more than 1.5 × IQR beyond the box.
 
+<br>
+
+![](gif/outlier.gif){height=250px}
 
 :::
 
@@ -988,26 +993,21 @@ Boxes show the spread of **individual patients**, not uncertainty about the aver
 
 ## Heatmaps
 
-TODO: Add
-
-
-
-
-## Chloropleth maps
-
 :::: {.columns}
 
 ::: {.column width="50%"}
 
-![](images/plot_map.png)
+![](images/plot_heatmap.png)
 
 :::
 
 ::: {.column width="50%"}
 
-**Purpose:** Colour areas by their value
+::: {.value-box title="Purpose" font-size="100%" title-font-size="100%" align="center" color="bg-teal"}
 
-**Examples:**
+Spot patterns by turning numbers into colours
+
+:::
 
 :::
 
@@ -1016,32 +1016,171 @@ TODO: Add
 
 
 
-## Sankey diagrams
-
-TODO: add
-
-
-
-
-## SPC charts
+## Interpreting heatmaps
 
 :::: {.columns}
 
 ::: {.column width="50%"}
 
-![](images/plot_spc.png)
+```{python}
+#| echo: false
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+hours = np.arange(0, 24, 2)
+base = (10 + 25*np.exp(-((hours - 11)/4)**2)
+           + 15*np.exp(-((hours - 19)/3)**2))
+mult = np.array([1.3, 1.1, 1.0, 1.0, 1.05, 1.15, 1.1])
+attend = rng.poisson(base[None, :] * mult[:, None])
+
+fig, ax = plt.subplots(figsize=(5, 4))
+im = ax.imshow(attend, cmap="YlOrRd", aspect="auto")
+ax.set_xticks(range(12))
+ax.set_xticklabels(hours)
+ax.set_yticks(range(7))
+ax.set_yticklabels(days)
+ax.set_xlabel("Hour of day (start of 2-hour block)")
+ax.set_title("A&E attendances")
+fig.colorbar(im, label="Average attendances")
+fig.tight_layout()
+```
 
 :::
 
 ::: {.column width="50%"}
 
-**Purpose:** Measure changing over time, with expected range
+**Example:** Average A&E attendances
 
-**Examples:**
+<br>
+
+Colour is the value. Check the **colour bar** to see which colour means high and which means low.
+
+Here, Monday is the busiest day. And 10am-2pm is the busiest time.
 
 :::
 
 ::::
+
+
+
+
+## Heatmaps of correlations
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+vars_ = ["Age", "BMI", "HbA1c", "Exercise", "Resting HR"]
+R = np.array([
+    [ 1.0,  0.2,  0.3, -0.3,  0.1],
+    [ 0.2,  1.0,  0.6, -0.5,  0.3],
+    [ 0.3,  0.6,  1.0, -0.4,  0.2],
+    [-0.3, -0.5, -0.4,  1.0, -0.6],
+    [ 0.1,  0.3,  0.2, -0.6,  1.0]])
+X = rng.multivariate_normal(np.zeros(5), R, 500)
+C = np.corrcoef(X.T)
+
+fig, ax = plt.subplots(figsize=(5, 4))
+im = ax.imshow(C, cmap="coolwarm", vmin=-1, vmax=1)
+ax.set_xticks(range(5))
+ax.set_xticklabels(vars_, rotation=45, ha="right", fontsize=8)
+ax.set_yticks(range(5))
+ax.set_yticklabels(vars_, fontsize=8)
+for i in range(5):
+    for j in range(5):
+        ax.text(j, i, f"{C[i, j]:.2f}", ha="center", va="center", fontsize=8)
+ax.set_title("Correlation between measurements")
+fig.colorbar(im, label="Correlation")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+**Example:** Correlations between five patient measurements
+
+<br>
+
+- **+1** (red): strong positive relationship
+- **0** (white): no relationship
+- **-1** (blue): strong negative relationship
+
+The diagonal is always 1, because each variable matches itself perfectly
+
+*Remember: correlation does not mean causation*
+
+:::
+
+::::
+
+
+
+
+## There are many more plot types, including...
+
+::::: {style="font-size:85%;"}
+
+:::: {.columns}
+
+::: {.column width="33%"}
+
+![](images/plot_map.png){height=200}
+
+**Chloropleth map:** colour areas by their value
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_sankey.png){height=200}
+
+**Sankey diagram:** show flow and proportions across stages
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_spc.png){height=200}
+
+**SPC chart:** measure changing over time, with expected range
+
+:::
+
+::::
+
+<div style="margin-top: -1em;">
+
+:::: {.columns}
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_density.png){height=200}
+
+**Density plot:** A smoothed histogram
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_violin.png){height=200}
+
+**Violin plot:** Combines a boxplot and density plot
+
+:::
+
+::: {.column .fragment width="33%"}
+
+![](images/plot_bubble.png){height=200}
+
+**Bubble plot:** Scatterplot where bubble size represents a third variable
+
+:::
+::::
+
+</div>
+
+:::::
 
 
 
