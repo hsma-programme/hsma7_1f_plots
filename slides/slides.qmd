@@ -151,7 +151,7 @@ Show the relationship between two variables
 
 
 
-## Interpreting a scatter plot
+## Interpreting a scatter plot {.slide data-menu-title="Interpreting a scatter plot (relationship)"}
 
 :::: {.columns}
 
@@ -205,7 +205,7 @@ This is a **positive relationship**: as one variable rises, so does the other.
 
 
 
-## Interpreting a scatter plot
+## Interpreting a scatter plot {.slide data-menu-title="Interpreting a scatter plot (line of best fit)"}
 
 :::: {.columns}
 
@@ -286,7 +286,7 @@ Show a trend over time
 
 
 
-## Interpreting a line chart
+## Interpreting a line chart {.slide data-menu-title="Interpreting a line chart (points)"}
 
 :::: {.columns}
 
@@ -326,7 +326,7 @@ Joining the points helps us see the overall trend: waiting times are falling.
 
 
 
-## Interpreting a line chart
+## Interpreting a line chart {.slide data-menu-title="Interpreting a line chart (line of best fit)"}
 
 :::: {.columns}
 
@@ -654,20 +654,131 @@ Grouped bars let us compare:
 
 ::: {.column width="50%"}
 
-**Purpose:** Distribution of values for one group
+::: {.value-box title="Purpose" font-size="100%" title-font-size="100%" align="center" color="bg-teal"}
 
-**Examples:**
+Distribution of values
 
-TODO: explain more clearly
-no space between bars
-difference to bar chart
-purpsose of histogram
-the concept of bins
-histogram frequency v.s., density
+:::
 
 :::
 
 ::::
+
+
+
+
+## Histogram bins
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+<br>
+
+```{python}
+#| echo: false
+los = rng.gamma(2.5, 2.0, 300)
+bins = np.arange(0, los.max() + 2, 2)
+
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.hist(los, bins=bins, edgecolor="black")
+ax.set_xticks(bins)
+ax.set_xlabel("Length of stay (days)")
+ax.set_ylabel("Number of patients")
+ax.set_title("Length of hospital stay")
+fig.tight_layout()
+plt.show()
+```
+
+:::
+
+::: {.column width="50%"}
+
+To create a histogram, we split our data into intervals called **bins**. We then count how many values fall in each bin.
+
+<br>
+
+::: {.fragment}
+
+**Example:** Distribution of length of stay.
+
+In this example, bins are every 2 days, and we count how many patients had a length of stay of 0-2 days, 2-4 days, 4-6 days, etc.
+
+:::
+
+<br>
+
+::: {.fragment}
+
+The bars **touch** because the x-axis is a continuous scale, with each bin picking up where the last one ended.
+
+:::
+
+:::
+
+::::
+
+
+
+
+## Skew
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.hist(los, bins=bins, edgecolor="black")
+ax.set_xticks(bins)
+ax.set_xlabel("Length of stay (days)")
+ax.set_ylabel("Number of patients")
+ax.set_title("Length of hospital stay")
+fig.tight_layout()
+plt.show()
+```
+
+:::
+
+::: {.column width="50%"}
+
+<br><br>
+
+This distribution is **right skewed**: most patients have short stays, so the **peak** is on the left, but a few have much longer stays, which stretches a **tail** out to the right.
+
+:::
+
+::::
+
+
+
+
+## Frequency vs. density
+
+```{python}
+#| echo: false
+los_a = rng.gamma(2.5, 2.0, 300)
+los_b = rng.gamma(2.5, 2.8, 80)
+bins = np.arange(0, 32, 2)
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+for ax, dens, t, yl in [(axes[0], False, "Frequency", "Number of patients"),
+                        (axes[1], True, "Density", "Density")]:
+    ax.hist(los_a, bins=bins, density=dens, alpha=.6, label="Ward A (300 patients)")
+    ax.hist(los_b, bins=bins, density=dens, alpha=.6, label="Ward B (80 patients)")
+    ax.set_title(t)
+    ax.set_xlabel("Length of stay (days)")
+    ax.set_ylabel(yl)
+axes[0].legend(fontsize=8)
+fig.tight_layout()
+```
+
+We can create histograms using the same data but with differing Y-axises...
+
+**Frequency:** bar height is the **number of values** in each bin.
+
+**Density:** bar area is the **proportion of values** in each bin (and total area is 1).
 
 
 
@@ -684,19 +795,195 @@ histogram frequency v.s., density
 
 ::: {.column width="50%"}
 
-**Purpose:** Compare the spread of values between groups
+::: {.value-box title="Purpose" font-size="100%" title-font-size="100%" align="center" color="bg-teal"}
 
-**Examples:**
+Compare the spread of values between groups
 
-TODO: explain how to interpret boxplots
-mention how you can show points next to it
-mention violin plots
+:::
 
 :::
 
 ::::
 
 
+
+
+## Interpreting a box plot {.slide data-menu-title="Interpreting a box plot (median)"}
+
+```{python}
+#| echo: false
+q1, med, q3 = np.percentile(los, [25, 50, 75])
+iqr = q3 - q1
+lo = los[los >= q1 - 1.5*iqr].min()
+hi = los[los <= q3 + 1.5*iqr].max()
+fliers = los[los > q3 + 1.5*iqr]
+
+POINTS = {
+    "median": ("Median", med, 1.25),
+    "q1": ("Q1 (25th percentile)", q1, 1.25),
+    "q3": ("Q3 (75th percentile)", q3, 1.25),
+    "hi": ("Largest non-outlier", hi, 1.0),
+    "lo": ("Smallest non-outlier", lo, 1.0),
+    "outliers": ("Outliers", fliers.max() if len(fliers) else hi, 1.0),
+}
+
+def annotated_boxplot(keys):
+    fig, ax = plt.subplots(figsize=(5, 6))
+    ax.boxplot(los, widths=.5)
+    ax.set_xlim(0.5, 2.4)
+    ax.set_xticks([])
+    ax.set_ylabel("Length of stay (days)")
+    for k in keys:
+        text, y, x = POINTS[k]
+        ax.annotate(text, xy=(x, y), xytext=(1.5, y), va="center",
+                    arrowprops=dict(arrowstyle="->", color="grey"))
+    fig.tight_layout()
+    plt.show()
+```
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+annotated_boxplot(["median"])
+```
+
+:::
+
+::: {.column width="50%"}
+
+<br><br><br>
+
+**Median:** the middle value.
+
+Line up all patients from shortest to longest stay. The median is the stay of the patient in the middle.
+
+Half stayed **less** than this, and half stayed **longer**.
+
+:::
+
+::::
+
+
+
+
+## Interpreting a box plot {.slide data-menu-title="Interpreting a box plot (IQR)"}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+annotated_boxplot(["median", "q1", "q3"])
+```
+
+:::
+
+::: {.column width="50%"}
+
+<br><br><br>
+
+**Box (Q1 to Q3):** the middle 50% of patients.
+
+* **Q1:** a quarter of patients stayed less than this.
+* **Q3:** a quarter stayed longer than this.
+
+The height of the box is the **interquartile range (IQR)**. A taller box means more variable stays.
+
+:::
+
+::::
+
+
+
+
+## Interpreting a box plot {.slide data-menu-title="Interpreting a box plot (whiskers)"}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+annotated_boxplot(["median", "q1", "q3", "hi", "lo"])
+```
+
+:::
+
+::: {.column width="50%"}
+
+<br><br><br>
+
+**Whiskers:** the range of typical values outside the box.
+
+:::
+
+::::
+
+
+
+
+## Interpreting a box plot {.slide data-menu-title="Interpreting a box plot (outliers)"}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+annotated_boxplot(["median", "q1", "q3", "hi", "lo", "outliers"])
+```
+
+:::
+
+::: {.column width="50%"}
+
+<br><br><br>
+
+**Outliers:** unusually long (or short) stays.
+
+A dot is an outlier if it is more than 1.5 × IQR beyond the box.
+
+
+:::
+
+::::
+
+
+
+
+## Comparing groups with box plots
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{python}
+#| echo: false
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.boxplot([los_a, los_b])
+ax.set_xticklabels(["Ward A", "Ward B"])
+ax.set_ylabel("Length of stay (days)")
+ax.set_title("Length of stay by ward")
+fig.tight_layout()
+```
+
+:::
+
+::: {.column width="50%"}
+
+Put box plots side by side on the **same axis** to compare groups.
+
+<br>
+
+Boxes show the spread of **individual patients**, not uncertainty about the average, so they are not confidence intervals.
+
+:::
+
+::::
 
 
 ## Heatmaps
