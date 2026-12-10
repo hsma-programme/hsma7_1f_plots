@@ -2002,72 +2002,12 @@ fig.write_html("fig1.html")
 
 ## plotnine
 
-<br>
-
 If you've come from R and made use of the `ggplot` library, you might like plotnine!
-
-Install it with `pip install plotnine`.
-
-<br>
-
-:::: {.columns}
-
-::: {.column width="50%"}
-
-```{.python}
-{{< include code/plotnine.py >}}
-```
-
-:::
-
-::: {.column width="50%"}
-
-<div style="margin-top: -3em;">
-
-```{python}
-#| echo: false
-{{< include code/plotnine.py >}}
-```
-
-</div>
-
-:::
-
-::::
-
-
-
 
 ## seaborn
 
-:::: {.columns}
-
-::: {.column width="50%"}
-
 Seaborn (`pip install seaborn`) builds on matplotlib. You may find that some graph types not supported or hard to build in matplotlib are easily provided by seaborn.
 
-<br>
-
-```{.python}
-{{< include code/seaborn.py >}}
-```
-
-:::
-
-::: {.column width="50%"}
-
-<div style="margin-top: -3em;">
-
-```{python}
-#| echo: false
-{{< include code/seaborn.py >}}
-```
-
-</div>
-
-:::
-
-::::
 
 # Exercise 2
 
